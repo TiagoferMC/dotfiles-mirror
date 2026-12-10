@@ -75,7 +75,6 @@ source $ZSH/oh-my-zsh.sh
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
 source /usr/share/zsh/site-functions/zsh-autosuggestions.zsh 2>/dev/null
 
-
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -324,8 +323,15 @@ alias gparted="gksu gparted"
 autoload zmv
 alias zcp='zmv -C' zln='zmv -L'
 
+# Bring back help
+unalias run-help
+autoload run-help
+HELPDIR=/usr/share/zsh/"${ZSH_VERSION}"/help
+alias help=run-help
+
 # Git Stuff (Used Here Especially Because Remote SSH)
 export GPG_TTY=$(tty)
 
 export PATH="$HOME/.local/bin":"$HOME/.local/bin/distrobox":"$HOME/.cargo/bin":"$HOME/.doom-emacs/bin":$PATH
 
+source /home/deck/.local/share/leaf/completions/_leaf
