@@ -329,6 +329,9 @@ autoload run-help
 HELPDIR=/usr/share/zsh/"${ZSH_VERSION}"/help
 alias help=run-help
 
+# Enable Ctrl+Backspace delete word functionality
+bindkey '^H' backward-kill-word
+
 # Git Stuff (Used Here Especially Because Remote SSH)
 export GPG_TTY=$(tty)
 
