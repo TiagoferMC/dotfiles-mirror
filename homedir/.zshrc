@@ -323,14 +323,23 @@ alias gparted="gksu gparted"
 autoload zmv
 alias zcp='zmv -C' zln='zmv -L'
 
+# Clear scrollback buffer when clearing screen
+clear-all() {
+  clear
+  zle reset-prompt
+}
+zle -N clear-all
+bindkey '^L' clear-all
+
+# Enable Ctrl+Backspace delete word functionality
+bindkey '^H' backward-kill-word
+
 # Bring back help
 unalias run-help
 autoload run-help
 HELPDIR=/usr/share/zsh/"${ZSH_VERSION}"/help
 alias help=run-help
 
-# Enable Ctrl+Backspace delete word functionality
-bindkey '^H' backward-kill-word
 
 # Git Stuff (Used Here Especially Because Remote SSH)
 export GPG_TTY=$(tty)
